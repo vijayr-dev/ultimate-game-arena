@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#090b14">
+  <title>Ultimate Battle Arena</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="gameCanvas" width="1280" height="720" aria-label="Ultimate Battle Arena game"></canvas>
+
+    <section id="menuScreen" class="screen menu-screen active">
+      <div class="arena-logo">
+        <span>ULTIMATE</span>
+        <strong>BATTLE ARENA</strong>
+      </div>
+      <nav class="menu-buttons" aria-label="Main menu">
+        <button class="menu-button primary" data-action="play">PLAY</button>
+        <button class="menu-button" data-action="character-select">CHARACTER SELECT</button>
+        <button class="menu-button" data-action="how-to">HOW TO PLAY</button>
+        <button class="menu-button" data-action="settings">SETTINGS</button>
+      </nav>
+    </section>
+
+    <section id="modeScreen" class="screen panel-screen">
+      <div class="panel mode-panel">
+        <p class="eyebrow">CHOOSE YOUR CHALLENGE</p>
+        <h1>FIGHT MODE</h1>
+        <div class="mode-options">
+          <button class="mode-card" data-action="mode-pvp">
+            <span class="mode-icon">VS</span>
+            <strong>PLAYER VS PLAYER</strong>
+            <small>Two fighters. One keyboard.</small>
+          </button>
+          <button class="mode-card" data-action="mode-ai">
+            <span class="mode-icon">AI</span>
+            <strong>PLAYER VS COMPUTER</strong>
+            <small>Choose your opponent's difficulty in Settings.</small>
+          </button>
+        </div>
+        <button class="menu-button" data-action="back">BACK</button>
+      </div>
+    </section>
+
+    <section id="characterScreen" class="screen panel-screen">
+      <div class="panel">
+        <h1>CHARACTER SELECT</h1>
+        <div class="selection-grid">
+          <div class="player-select">
+            <h2>PLAYER 1</h2>
+            <div id="p1Choices" class="fighter-options"></div>
+          </div>
+          <div class="player-select">
+            <h2>PLAYER 2</h2>
+            <div id="p2Choices" class="fighter-options"></div>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="menu-button" data-action="back">BACK</button>
+          <button class="menu-button primary" data-action="play-selected">START MATCH</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="howScreen" class="screen panel-screen">
+      <div class="panel how-panel">
+        <h1>HOW TO PLAY</h1>
+        <div class="controls-grid">
+          <div>
+            <h2>PLAYER 1</h2>
+            <p><kbd>A</kbd><kbd>D</kbd> Move</p>
+            <p><kbd>W</kbd> Jump</p>
+            <p><kbd>S</kbd> Block</p>
+            <p><kbd>F</kbd> Punch <kbd>G</kbd> Kick</p>
+            <p><kbd>R</kbd> Special Attack</p>
+          </div>
+          <div>
+            <h2>PLAYER 2</h2>
+            <p><kbd>LEFT</kbd><kbd>RIGHT</kbd> Move</p>
+            <p><kbd>UP</kbd> Jump</p>
+            <p><kbd>DOWN</kbd> Block</p>
+            <p><kbd>K</kbd> Punch <kbd>L</kbd> Kick</p>
+            <p><kbd>O</kbd> Special Attack</p>
+          </div>
+        </div>
+        <p class="tip">Win 2 rounds. Special attacks require 50 energy. Blocking reduces damage.</p>
+        <button class="menu-button" data-action="back">BACK</button>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen panel-screen">
+      <div class="panel settings-panel">
+        <h1>SETTINGS</h1>
+        <label><span>Music</span><input id="musicToggle" type="checkbox"></label>
+        <label><span>Sound Effects</span><input id="sfxToggle" type="checkbox"></label>
+        <label><span>Visual Effects</span><input id="effectsToggle" type="checkbox"></label>
+        <label><span>Fighting Controls</span><input id="controlsToggle" type="checkbox"></label>
+        <label><span>Master Volume</span><input id="volumeSlider" type="range" min="0" max="100" value="70"></label>
+        <label><span>Difficulty</span>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button class="menu-button" data-action="back">BACK</button>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <div id="fightControls" class="fight-controls" aria-label="Fighting controls">
+        <div class="fight-control-card player-one-controls">
+          <h2>PLAYER 1 <span>BLUE</span></h2>
+          <div class="key-list">
+            <div class="control-key" data-player="0" data-code="KeyA"><kbd>A</kbd><span>Move Left</span></div>
+            <div class="control-key" data-player="0" data-code="KeyD"><kbd>D</kbd><span>Move Right</span></div>
+            <div class="control-key" data-player="0" data-code="KeyW"><kbd>W</kbd><span>Jump</span></div>
+            <div class="control-key" data-player="0" data-code="KeyS"><kbd>S</kbd><span>Block</span></div>
+            <div class="control-key" data-player="0" data-code="KeyF"><kbd>F</kbd><span>Punch</span></div>
+            <div class="control-key" data-player="0" data-code="KeyG"><kbd>G</kbd><span>Kick</span></div>
+            <div class="control-key" data-player="0" data-code="KeyR"><kbd>R</kbd><span>Special</span></div>
+          </div>
+        </div>
+        <div class="fight-control-card player-two-controls">
+          <h2 id="playerTwoControlTitle">PLAYER 2 <span>RED</span></h2>
+          <div id="computerBadge" class="computer-badge" hidden>
+            <strong>COMPUTER AI</strong><span id="aiDifficultyLabel">MEDIUM DIFFICULTY</span>
+          </div>
+          <div class="key-list">
+            <div class="control-key" data-player="1" data-code="ArrowLeft"><kbd>←</kbd><span>Move Left</span></div>
+            <div class="control-key" data-player="1" data-code="ArrowRight"><kbd>→</kbd><span>Move Right</span></div>
+            <div class="control-key" data-player="1" data-code="ArrowUp"><kbd>↑</kbd><span>Jump</span></div>
+            <div class="control-key" data-player="1" data-code="ArrowDown"><kbd>↓</kbd><span>Block</span></div>
+            <div class="control-key" data-player="1" data-code="KeyK"><kbd>K</kbd><span>Punch</span></div>
+            <div class="control-key" data-player="1" data-code="KeyL"><kbd>L</kbd><span>Kick</span></div>
+            <div class="control-key" data-player="1" data-code="KeyO"><kbd>O</kbd><span>Special</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="touchControls" class="touch-controls">
+        <div class="touch-group" data-player="0">
+          <button data-control="left" aria-label="Player 1 move left">◀</button><button data-control="right" aria-label="Player 1 move right">▶</button>
+          <button data-control="jump" aria-label="Player 1 jump">JUMP</button><button data-control="block" aria-label="Player 1 block">BLOCK</button>
+          <button data-control="punch" aria-label="Player 1 punch">PUNCH</button><button data-control="kick" aria-label="Player 1 kick">KICK</button>
+          <button data-control="special" aria-label="Player 1 special attack">SPECIAL</button>
+        </div>
+        <div class="touch-group" data-player="1">
+          <button data-control="left" aria-label="Player 2 move left">◀</button><button data-control="right" aria-label="Player 2 move right">▶</button>
+          <button data-control="jump" aria-label="Player 2 jump">JUMP</button><button data-control="block" aria-label="Player 2 block">BLOCK</button>
+          <button data-control="punch" aria-label="Player 2 punch">PUNCH</button><button data-control="kick" aria-label="Player 2 kick">KICK</button>
+          <button data-control="special" aria-label="Player 2 special attack">SPECIAL</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="victoryScreen" class="screen panel-screen">
+      <div class="panel victory-panel">
+        <h1 id="victoryTitle">MATCH OVER</h1>
+        <p id="victoryText"></p>
+        <div class="panel-actions">
+          <button class="menu-button" data-action="main-menu">MAIN MENU</button>
+          <button class="menu-button primary" data-action="play-again">PLAY AGAIN</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

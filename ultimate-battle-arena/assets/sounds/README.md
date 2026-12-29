@@ -1,0 +1,1 @@
+Place punch.mp3, kick.mp3, jump.mp3, hit.mp3, special.mp3, victory.mp3, and music.mp3 here. Add available file paths to the `files` map and `musicSource` in `js/audio.js`; leaving them unset safely disables missing audio.
